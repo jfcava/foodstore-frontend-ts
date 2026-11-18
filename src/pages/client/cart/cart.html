@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="stylesheet" href="../../../style.css" />
+    <title>Food Store - Carrito</title>
+  </head>
+  <body>
+    <header>
+      <h1>🍕 Food Store</h1>
+
+      <nav>
+        <a href="../home/home.html">Inicio</a>
+        <!-- <a href="#">Mis Pedidos</a> -->
+        <a href="../cart/cart.html">Carrito</a>
+        <!-- <a href="#">Panel Admin</a> -->
+      </nav>
+    </header>
+    <hr />
+
+    <main class="cart-main">
+      <h2 class="cart-title">Mi Carrito</h2>
+
+      <div class="cart-layout">
+        <section id="contenedor-items" class="cart-items"></section>
+
+        <aside class="cart-resumen">
+          <h3>Resumen</h3>
+
+          <div class="resumen-fila">
+            <span>Subtotal</span>
+            <span id="resumen-subtotal">$0</span>
+          </div>
+
+          <div class="resumen-fila total-fila">
+            <span>Total</span>
+            <span id="resumen-total">$0</span>
+          </div>
+
+          <button class="btn-checkout" disabled>Finalizar compra</button>
+          <p class="checkout-aviso">
+            ⚠️ El checkout no está disponible en esta versión.
+          </p>
+
+          <button id="btn-vaciar" class="btn-vaciar">Vaciar carrito</button>
+        </aside>
+      </div>
+    </main>
+    <hr />
+
+    <footer>
+      <p>&copy; 2024 Food Store. Todos los derechos reservados.</p>
+      <p>Contacto: <a href="#">info@foodstore.com</a></p>
+    </footer>
+
+    <script type="module" src="./cart.ts"></script>
+  </body>
+</html>
