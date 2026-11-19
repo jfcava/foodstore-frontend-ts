@@ -94,7 +94,7 @@ const renderizarProductos = (): void => {
     );
   }
 
-  // Ordenamiento client-side (hacemos copia con [...] para no mutar el array original)
+  // Ordenamiento client-side 
   const ordenados = [...filtrados].sort((a, b) => {
     if (criterioOrden === "az") return a.nombre.localeCompare(b.nombre);
     if (criterioOrden === "za") return b.nombre.localeCompare(a.nombre);
@@ -178,3 +178,5 @@ const init = async (): Promise<void> => {
 };
 
 init();
+
+//LEER ESTO Y CONSULTAR!!!!
