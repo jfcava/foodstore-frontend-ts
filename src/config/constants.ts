@@ -1,0 +1,1 @@
+export const COSTO_ENVIO = 500; 

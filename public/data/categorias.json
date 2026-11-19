@@ -1,0 +1,48 @@
+[
+  {
+    "id": 1,
+    "nombre": "Pizzas",
+    "descripcion": "Pizzas artesanales con masa fresca",
+    "imagen": "/images/pizza_muzza.jpg",
+    "eliminado": false
+  },
+  {
+    "id": 2,
+    "nombre": "Hamburguesas",
+    "descripcion": "Hamburguesas gourmet con ingredientes frescos",
+    "imagen": "/images/hamburguesa_clasica.jpg",
+    "eliminado": false
+  },
+  {
+    "id": 3,
+    "nombre": "Empanadas",
+    "descripcion": "Empanadas criollas horneadas y fritas",
+    "imagen": "/images/empanadas_carne.jpg",
+    "eliminado": false
+  },
+  {
+    "id": 4,
+    "nombre": "Ensaladas",
+    "descripcion": "Ensaladas frescas preparadas en el momento",
+    "imagen": "/images/ensalada_mixta.jpg",
+    "eliminado": false
+  },
+  {
+    "id": 5,
+    "nombre": "Bebidas",
+    "descripcion": "Gaseosas, jugos y bebidas frías",
+    "imagen": "/images/coca.jpg",
+    "eliminado": false
+  },
+  {
+    "id": 6,
+    "nombre": "Postres",
+    "descripcion": "Tortas, helados y dulces artesanales",
+    "imagen": "/images/brownie.jpg",
+    "eliminado": false
+  }
+]
+  
+  
+
+

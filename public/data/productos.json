@@ -1,0 +1,223 @@
+[
+  {
+    "id": 1,
+    "nombre": "Pizza Muzzarella",
+    "precio": 4500,
+    "descripcion": "Salsa de tomate casera, abundante muzzarella y aceitunas verdes",
+    "stock": 20,
+    "imagen": "/images/pizza_muzza.jpg",
+    "disponible": true,
+    "eliminado": false,
+    "categoriaId": 1
+  },
+  {
+    "id": 2,
+    "nombre": "Pizza Napolitana",
+    "precio": 5200,
+    "descripcion": "Muzzarella, rodajas de tomate fresco, ajo y provenzal",
+    "stock": 15,
+    "imagen": "/images/pizza_napo.jpg",
+    "disponible": true,
+    "eliminado": false,
+    "categoriaId": 1
+  },
+  {
+    "id": 3,
+    "nombre": "Pizza Cuatro Quesos",
+    "precio": 5800,
+    "descripcion": "Muzzarella, roquefort, parmesano y provolone",
+    "stock": 12,
+    "imagen": "/images/pizza_4quesos.jpg",
+    "disponible": true,
+    "eliminado": false,
+    "categoriaId": 1
+  },
+  {
+    "id": 4,
+    "nombre": "Hamburguesa Clásica",
+    "precio": 4400,
+    "descripcion": "Medallón de carne vacuna, lechuga, tomate, cheddar y salsa especial",
+    "stock": 30,
+    "imagen": "/images/hamburguesa_clasica.jpg",
+    "disponible": true,
+    "eliminado": false,
+    "categoriaId": 2
+  },
+  {
+    "id": 5,
+    "nombre": "Hamburguesa BBQ Bacon",
+    "precio": 5100,
+    "descripcion": "Doble medallón, bacon crocante y salsa barbacoa ahumada",
+    "stock": 25,
+    "imagen": "/images/hamburguesa_bacon.jpg",
+    "disponible": true,
+    "eliminado": false,
+    "categoriaId": 2
+  },
+  {
+    "id": 6,
+    "nombre": "Hamburguesa Veggie",
+    "precio": 4200,
+    "descripcion": "Medallón de lentejas y garbanzo, cheddar vegano y rúcula",
+    "stock": 0,
+    "imagen": "/images/hamburguesa_veggie.jpg",
+    "disponible": false,
+    "eliminado": false,
+    "categoriaId": 2
+  },
+  {
+    "id": 7,
+    "nombre": "Coca-Cola 500ml",
+    "precio": 1200,
+    "descripcion": "Gaseosa Coca-Cola fría, botella personal",
+    "stock": 100,
+    "imagen": "/images/coca.jpg",
+    "disponible": true,
+    "eliminado": false,
+    "categoriaId": 5
+  },
+  {
+    "id": 8,
+    "nombre": "Jugo de Naranja Natural",
+    "precio": 1800,
+    "descripcion": "Jugo exprimido en el momento, vaso 400ml",
+    "stock": 40,
+    "imagen": "/images/jugo_naranja.jpg",
+    "disponible": true,
+    "eliminado": false,
+    "categoriaId": 5
+  },
+  {
+    "id": 9,
+    "nombre": "Agua Mineral 500ml",
+    "precio": 800,
+    "descripcion": "Agua mineral sin gas, botella personal",
+    "stock": 150,
+    "imagen": "/images/agua.jpg",
+    "disponible": true,
+    "eliminado": false,
+    "categoriaId": 5
+  },
+  {
+    "id": 10,
+    "nombre": "Torta Rogel",
+    "precio": 3500,
+    "descripcion": "Torta rogel tradicional con dulce de leche y merengue",
+    "stock": 12,
+    "imagen": "/images/rogel.jpg",
+    "disponible": true,
+    "eliminado": false,
+    "categoriaId": 6
+  },
+  {
+    "id": 11,
+    "nombre": "Helado Artesanal 2 gustos",
+    "precio": 2800,
+    "descripcion": "Pote de 250g, elegí 2 gustos entre 12 opciones",
+    "stock": 30,
+    "imagen": "/images/helado.jpg",
+    "disponible": true,
+    "eliminado": false,
+    "categoriaId": 6
+  },
+  {
+    "id": 12,
+    "nombre": "Brownie con Helado",
+    "precio": 2200,
+    "descripcion": "Brownie de chocolate tibio con bocha de vainilla",
+    "stock": 0,
+    "imagen": "/images/brownie.jpg",
+    "disponible": false,
+    "eliminado": false,
+    "categoriaId": 6
+  },
+  {
+    "id": 13,
+    "nombre": "Empanadas de Carne x6",
+    "precio": 3000,
+    "descripcion": "Empanadas criollas de carne cortada a cuchillo, horneadas",
+    "stock": 50,
+    "imagen": "/images/empanadas_carne.jpg",
+    "disponible": true,
+    "eliminado": false,
+    "categoriaId": 3
+  },
+  {
+    "id": 14,
+    "nombre": "Empanadas de Pollo x6",
+    "precio": 2800,
+    "descripcion": "Empanadas de pollo con morrón y verdeo, horneadas",
+    "stock": 45,
+    "imagen": "/images/empanadas_pollo.jpg",
+    "disponible": true,
+    "eliminado": false,
+    "categoriaId": 3
+  },
+  {
+    "id": 15,
+    "nombre": "Empanadas de Jamón y Queso x6",
+    "precio": 2500,
+    "descripcion": "Empanadas fritas con jamón cocido y queso fundido",
+    "stock": 60,
+    "imagen": "/images/empanadas_jyq.jpg",
+    "disponible": true,
+    "eliminado": false,
+    "categoriaId": 3
+  },
+  {
+    "id": 16,
+    "nombre": "Ensalada César",
+    "precio": 3200,
+    "descripcion": "Lechuga romana, crutones, parmesano y aderezo césar",
+    "stock": 20,
+    "imagen": "/images/ensalada_caesar.jpg",
+    "disponible": true,
+    "eliminado": false,
+    "categoriaId": 4
+  },
+  {
+    "id": 17,
+    "nombre": "Ensalada Caprese",
+    "precio": 2900,
+    "descripcion": "Tomate, muzzarella fresca, albahaca y aceite de oliva",
+    "stock": 18,
+    "imagen": "/images/ensalada_caprese.jpg",
+    "disponible": true,
+    "eliminado": false,
+    "categoriaId": 4
+  },
+  {
+    "id": 18,
+    "nombre": "Pizza Fugazzeta",
+    "precio": 5500,
+    "descripcion": "Pizza rellena de muzzarella con cebolla caramelizada",
+    "stock": 10,
+    "imagen": "/images/pizza_fuga.jpg",
+    "disponible": true,
+    "eliminado": false,
+    "categoriaId": 1
+  },
+  {
+    "id": 19,
+    "nombre": "Hamburguesa Crispy Chicken",
+    "precio": 4600,
+    "descripcion": "Pollo apanado crocante, coleslaw y salsa honey mustard",
+    "stock": 0,
+    "imagen": "/images/hamburguesa_crispy.jpg",
+    "disponible": false,
+    "eliminado": false,
+    "categoriaId": 2
+  },
+  {
+    "id": 20,
+    "nombre": "Ensalada Mixta",
+    "precio": 2400,
+    "descripcion": "Lechuga, tomate, zanahoria rallada y aceitunas",
+    "stock": 25,
+    "imagen": "/images/ensalada_mixta.jpg",
+    "disponible": true,
+    "eliminado": false,
+    "categoriaId": 4
+  }
+]
+

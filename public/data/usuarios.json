@@ -1,0 +1,20 @@
+[
+  {
+    "id": 1,
+    "nombre": "Admin",
+    "apellido": "Sistema",
+    "mail": "admin@food.com",
+    "celular": "2235123456",
+    "password": "admin123",
+    "rol": "ADMIN"
+  },
+  {
+    "id": 2,
+    "nombre": "Juan",
+    "apellido": "Pérez",
+    "mail": "juanp@food.com",
+    "celular": "2235123457",
+    "password": "cliente123",
+    "rol": "USUARIO"
+  }
+]

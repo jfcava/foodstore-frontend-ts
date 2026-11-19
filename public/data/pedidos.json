@@ -1,0 +1,42 @@
+[
+  {
+    "id": 1001,
+    "fecha": "2026-11-15T20:30:00",
+    "estado": "TERMINADO",
+    "total": 11400,
+    "formaPago": "TARJETA",
+    "idUsuario": 2,
+    "detalles": [
+      {
+        "idProducto": 5,
+        "cantidad": 2,
+        "subtotal": 10200
+      },
+      {
+        "idProducto": 7,
+        "cantidad": 1,
+        "subtotal": 1200
+      }
+    ]
+  },
+  {
+    "id": 1002,
+    "fecha": "2026-11-18T13:15:00",
+    "estado": "PENDIENTE",
+    "total": 9000,
+    "formaPago": "EFECTIVO",
+    "idUsuario": 2,
+    "detalles": [
+      {
+        "idProducto": 18,
+        "cantidad": 1,
+        "subtotal": 5500
+      },
+      {
+        "idProducto": 10,
+        "cantidad": 1,
+        "subtotal": 3500
+      }
+    ]
+  }
+]

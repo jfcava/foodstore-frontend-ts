@@ -1,8 +1,8 @@
 export interface ICategory {
-    id: number,
-    eliminado: boolean,
-    createdAt: string,
-    nombre: string,
-    descripcion: string
+    id: number;
+    nombre: string;
+    descripcion: string;
+    imagen: string;
+    eliminado: boolean;
 }
 
