@@ -1,25 +1,45 @@
 import type { ICartItem } from "../types/ICartItem";
+import type { IUser } from "../types/IUser";
 
-// Recupera el carrito guardado, lo convierte desde JSON y devuelve un arreglo vacio si no existe o es invalido.
+const CART_KEY = "cart";
+const USER_KEY = "userData";
+
+// --- CARRITO ---
 export const getCartFromStorage = (): ICartItem[] => {
-  const productos = localStorage.getItem("cart");
-  if(!productos) return [];
+  const productos = localStorage.getItem(CART_KEY);
+  if (!productos) return [];
 
   try {
     return JSON.parse(productos) as ICartItem[];
   } catch {
     return [];
-  };
+  }
 };
 
-// Elimina el carrito almacenado en el navegador.
-export const removeCartFromStorage = ():void => {
-  localStorage.removeItem("cart");
-}
-
-// Convierte el carrito a JSON y lo guarda en localStorage con la clave "cart".
 export const saveCartToStorage = (cart: ICartItem[]): void => {
-  localStorage.setItem("cart", JSON.stringify(cart));
+  localStorage.setItem(CART_KEY, JSON.stringify(cart));
 };
 
+export const removeCartFromStorage = (): void => {
+  localStorage.removeItem(CART_KEY);
+};
 
+// --- SESIÓN DE USUARIO ---
+export const saveUser = (user: IUser): void => {
+  localStorage.setItem(USER_KEY, JSON.stringify(user));
+};
+
+export const getCurrentUser = (): IUser | null => {
+  const user = localStorage.getItem(USER_KEY);
+  if (!user) return null;
+
+  try {
+    return JSON.parse(user) as IUser;
+  } catch {
+    return null;
+  }
+};
+
+export const removeUser = (): void => {
+  localStorage.removeItem(USER_KEY);
+};

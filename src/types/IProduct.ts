@@ -1,5 +1,3 @@
-import type { ICategory } from "./ICategory";
- 
 export interface IProduct {
     id: number;
     nombre: string;
