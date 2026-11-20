@@ -8,20 +8,27 @@ export const getCartItems = (): ICartItem[] => {
 }
 
 // Agrega un producto al carrito o aumenta su cantidad si ya existe.
-export const addToCart = (prod: IProduct):void => {
-    const cart = getCartFromStorage();
-    const itemExistente = cart.find((item) => item.producto.id === prod.id);
+export const addToCart = (prod: IProduct, cantidad: number = 1): boolean => {
+  const cart = getCartFromStorage();
+  const itemExistente = cart.find((item) => item.producto.id === prod.id);
+  const cantidadActual = itemExistente ? itemExistente.cantidad : 0;
 
-    if(itemExistente) {
-        itemExistente.cantidad += 1;
-    } else{
-        cart.push({
-            producto: prod,
-            cantidad: 1,
-        });
-    }
+  if (cantidadActual + cantidad > prod.stock) {
+    alert(`Stock insuficiente. Ya tenés ${cantidadActual} en el carrito y el máximo disponible es ${prod.stock}.`);
+    return false;
+  }
 
-    saveCartToStorage(cart);
+  if (itemExistente) {
+    itemExistente.cantidad += cantidad;
+  } else {
+    cart.push({
+      producto: prod,
+      cantidad,
+    });
+  }
+
+  saveCartToStorage(cart);
+  return true;
 };
 
 // Disminuye una unidad del producto y lo elimina si la cantidad llega a cero

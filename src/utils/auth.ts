@@ -7,6 +7,9 @@ export const ROUTES = {
   login: "/src/pages/auth/login/login.html",
   register: "/src/pages/auth/register/register.html",
   storeHome: "/src/pages/store/home/home.html",
+  productDetail: "/src/pages/store/productDetail/productDetail.html",
+  storeCart: "/src/pages/store/cart/cart.html",
+  clientOrders: "/src/pages/client/orders/orders.html",
   adminHome: "/src/pages/admin/adminHome/adminHome.html",
 } as const;
 

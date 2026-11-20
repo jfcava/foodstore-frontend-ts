@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="stylesheet" href="../../../style.css" />
+    <title>Food Store - Gestión de Pedidos</title>
+  </head>
+  <body>
+    <header class="store-header">
+      <h1>🍕 Food Store</h1>
+      <nav>
+        <a href="../../store/home/home.html">Tienda</a>
+        <a href="../adminHome/adminHome.html">Panel Admin</a>
+        <span id="admin-name" class="user-badge"></span>
+        <button type="button" id="btn-logout" class="btn-logout">Cerrar Sesión</button>
+      </nav>
+    </header>
+    <hr />
+
+    <div class="admin-layout">
+      <aside class="admin-sidebar">
+        <h3>Administración</h3>
+        <a href="../adminHome/adminHome.html">📊 Dashboard</a>
+        <a href="../categories/categories.html">📁 Categorías</a>
+        <a href="../products/products.html">🍔 Productos</a>
+        <a href="./orders.html" class="active-link">📦 Pedidos</a>
+        <hr />
+        <a href="../../store/home/home.html">🛒 Ver Tienda</a>
+      </aside>
+
+      <main class="admin-content">
+        <div class="admin-topbar">
+          <h2>Gestión de Pedidos</h2>
+          <select id="filtro-estado" style="padding: 8px 12px; border-radius: 6px; border: 1px solid var(--color-borde);">
+            <option value="TODOS">Todos los pedidos</option>
+            <option value="PENDIENTE">Pendientes</option>
+            <option value="CONFIRMADO">Confirmados</option>
+            <option value="TERMINADO">Terminados</option>
+            <option value="CANCELADO">Cancelados</option>
+          </select>
+        </div>
+
+        <section id="lista-pedidos-admin" class="orders-list">
+          <p>Cargando pedidos...</p>
+        </section>
+      </main>
+    </div>
+
+    <!-- Modal Detalle y Cambio de Estado (FHU-10) -->
+    <div id="modal-admin-pedido" class="modal-overlay" hidden>
+      <div class="modal-card">
+        <div class="modal-header">
+          <h3 id="modal-pedido-titulo">Detalle del Pedido</h3>
+          <button type="button" id="btn-cerrar-modal" class="btn-close-modal">&times;</button>
+        </div>
+
+        <div id="modal-pedido-info" class="modal-order-body"></div>
+
+        <div class="form-group" style="margin-top: 16px; border-top: 1px solid var(--color-borde); padding-top: 14px;">
+          <label for="select-nuevo-estado">Cambiar Estado del Pedido</label>
+          <select id="select-nuevo-estado">
+            <option value="PENDIENTE">PENDIENTE</option>
+            <option value="CONFIRMADO">CONFIRMADO</option>
+            <option value="TERMINADO">TERMINADO</option>
+            <option value="CANCELADO">CANCELADO</option>
+          </select>
+        </div>
+
+        <button type="button" id="btn-guardar-estado" class="btn-confirmar-pedido" style="margin-top: 14px;">
+          Actualizar Estado
+        </button>
+      </div>
+    </div>
+
+    <script type="module" src="./orders.ts"></script>
+  </body>
+</html>

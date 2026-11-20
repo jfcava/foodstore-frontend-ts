@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="stylesheet" href="../../../style.css" />
+    <title>Food Store - Gestión de Categorías</title>
+  </head>
+  <body>
+    <header class="store-header">
+      <h1>🍕 Food Store</h1>
+      <nav>
+        <a href="../../store/home/home.html">Tienda</a>
+        <a href="../adminHome/adminHome.html">Panel Admin</a>
+        <span id="admin-name" class="user-badge"></span>
+        <button type="button" id="btn-logout" class="btn-logout">Cerrar Sesión</button>
+      </nav>
+    </header>
+    <hr />
+
+    <div class="admin-layout">
+      <aside class="admin-sidebar">
+        <h3>Administración</h3>
+        <a href="../adminHome/adminHome.html">📊 Dashboard</a>
+        <a href="./categories.html" class="active-link">📁 Categorías</a>
+        <a href="../products/products.html">🍔 Productos</a>
+        <a href="../orders/orders.html">📦 Pedidos</a>
+        <hr />
+        <a href="../../store/home/home.html">🛒 Ver Tienda</a>
+      </aside>
+
+      <main class="admin-content">
+        <div class="admin-topbar">
+          <h2>Gestión de Categorías</h2>
+          <button type="button" id="btn-nueva-categoria" class="btn-new">
+            + Nueva Categoría
+          </button>
+        </div>
+
+        <div class="table-wrapper">
+          <table class="admin-table">
+            <thead>
+              <tr>
+                <th>ID</th>
+                <th>Imagen</th>
+                <th>Nombre</th>
+                <th>Descripción</th>
+                <th>Acciones</th>
+              </tr>
+            </thead>
+            <tbody id="tabla-categorias">
+              <tr><td colspan="5">Cargando categorías...</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </main>
+    </div>
+
+    <!-- Modal Crear / Editar Categoría (FHU-08) -->
+    <div id="modal-categoria" class="modal-overlay" hidden>
+      <div class="modal-card">
+        <div class="modal-header">
+          <h3 id="modal-cat-titulo">Nueva Categoría</h3>
+          <button type="button" id="btn-cerrar-modal" class="btn-close-modal">&times;</button>
+        </div>
+
+        <form id="form-categoria" class="auth-form" novalidate>
+          <div class="form-group">
+            <label for="cat-nombre">Nombre *</label>
+            <input type="text" id="cat-nombre" placeholder="Ej: Hamburguesas" required />
+          </div>
+
+          <div class="form-group">
+            <label for="cat-descripcion">Descripción *</label>
+            <textarea id="cat-descripcion" rows="3" placeholder="Descripción de la categoría" required></textarea>
+          </div>
+
+          <div class="form-group">
+            <label for="cat-imagen">URL de Imagen *</label>
+            <input type="text" id="cat-imagen" placeholder="/images/hamburguesa_clasica.jpg" required />
+          </div>
+
+          <p id="cat-error" class="error-msg" hidden></p>
+
+          <button type="submit" class="btn-primary">Guardar</button>
+        </form>
+      </div>
+    </div>
+
+    <script type="module" src="./categories.ts"></script>
+  </body>
+</html>

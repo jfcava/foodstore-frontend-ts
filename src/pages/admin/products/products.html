@@ -1,0 +1,118 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="stylesheet" href="../../../style.css" />
+    <title>Food Store - Gestión de Productos</title>
+  </head>
+  <body>
+    <header class="store-header">
+      <h1>🍕 Food Store</h1>
+      <nav>
+        <a href="../../store/home/home.html">Tienda</a>
+        <a href="../adminHome/adminHome.html">Panel Admin</a>
+        <span id="admin-name" class="user-badge"></span>
+        <button type="button" id="btn-logout" class="btn-logout">Cerrar Sesión</button>
+      </nav>
+    </header>
+    <hr />
+
+    <div class="admin-layout">
+      <aside class="admin-sidebar">
+        <h3>Administración</h3>
+        <a href="../adminHome/adminHome.html">📊 Dashboard</a>
+        <a href="../categories/categories.html">📁 Categorías</a>
+        <a href="./products.html" class="active-link">🍔 Productos</a>
+        <a href="../orders/orders.html">📦 Pedidos</a>
+        <hr />
+        <a href="../../store/home/home.html">🛒 Ver Tienda</a>
+      </aside>
+
+      <main class="admin-content">
+        <div class="admin-topbar">
+          <h2>Gestión de Productos</h2>
+          <button type="button" id="btn-nuevo-producto" class="btn-new">
+            + Nuevo Producto
+          </button>
+        </div>
+
+        <div class="table-wrapper">
+          <table class="admin-table">
+            <thead>
+              <tr>
+                <th>ID</th>
+                <th>Imagen</th>
+                <th>Nombre</th>
+                <th>Descripción</th>
+                <th>Categoría</th>
+                <th>Precio</th>
+                <th>Stock</th>
+                <th>Estado</th>
+                <th>Acciones</th>
+              </tr>
+            </thead>
+            <tbody id="tabla-productos">
+              <tr><td colspan="9">Cargando productos...</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </main>
+    </div>
+
+    <!-- Modal Crear / Editar Producto (FHU-09) -->
+    <div id="modal-producto" class="modal-overlay" hidden>
+      <div class="modal-card">
+        <div class="modal-header">
+          <h3 id="modal-prod-titulo">Nuevo Producto</h3>
+          <button type="button" id="btn-cerrar-modal" class="btn-close-modal">&times;</button>
+        </div>
+
+        <form id="form-producto" class="auth-form" novalidate>
+          <div class="form-group">
+            <label for="prod-nombre">Nombre *</label>
+            <input type="text" id="prod-nombre" placeholder="Ej: Hamburguesa Doble" required />
+          </div>
+
+          <div class="form-group">
+            <label for="prod-descripcion">Descripción *</label>
+            <textarea id="prod-descripcion" rows="2" placeholder="Ingredientes o detalles" required></textarea>
+          </div>
+
+          <div class="form-group">
+            <label for="prod-categoria">Categoría *</label>
+            <select id="prod-categoria" required>
+              <option value="">Seleccione una categoría...</option>
+            </select>
+          </div>
+
+          <div class="form-group">
+            <label for="prod-precio">Precio ($) *</label>
+            <input type="number" id="prod-precio" min="1" step="0.01" placeholder="Ej: 4500" required />
+          </div>
+
+          <div class="form-group">
+            <label for="prod-stock">Stock *</label>
+            <input type="number" id="prod-stock" min="0" step="1" placeholder="Ej: 20" required />
+          </div>
+
+          <div class="form-group">
+            <label for="prod-imagen">URL de Imagen *</label>
+            <input type="text" id="prod-imagen" placeholder="/images/hamburguesa_clasica.jpg" required />
+          </div>
+
+          <div class="form-group" style="flex-direction: row; align-items: center; gap: 8px;">
+            <input type="checkbox" id="prod-disponible" checked style="width: auto;" />
+            <label for="prod-disponible">Disponible para la venta</label>
+          </div>
+
+          <p id="prod-error" class="error-msg" hidden></p>
+
+          <button type="submit" class="btn-primary">Guardar</button>
+        </form>
+      </div>
+    </div>
+
+    <script type="module" src="./products.ts"></script>
+  </body>
+</html>

@@ -1,102 +1,179 @@
+import { COSTO_ENVIO } from "../../../config/constants";
+import type { FormaPago } from "../../../types/enums";
 import type { ICartItem } from "../../../types/ICartItem";
+import type { IOrder, IOrderDetail } from "../../../types/IOrder";
+import { checkAuthUser, logout, ROUTES } from "../../../utils/auth";
 import {
-  getCartItems,
-  subtractItemFromCart,
-  sumItemToCart,
-  removeItemFromCart,
   calculateTotal,
   clearCart,
+  getCartItems,
+  removeItemFromCart,
+  subtractItemFromCart,
+  sumItemToCart,
 } from "../../../utils/cart";
+import { saveLocalOrder } from "../../../utils/localStorage";
+import { navigate } from "../../../utils/navigate";
+
+const currentUser = checkAuthUser();
 
 const listaItems = document.getElementById("contenedor-items") as HTMLElement;
+const cartLayout = document.getElementById("cart-layout") as HTMLElement;
+const carritoVacio = document.getElementById("carrito-vacio") as HTMLElement;
+
 const resumenSubtotal = document.getElementById("resumen-subtotal") as HTMLSpanElement;
+const resumenEnvio = document.getElementById("resumen-envio") as HTMLSpanElement;
 const resumenTotal = document.getElementById("resumen-total") as HTMLSpanElement;
+
 const btnVaciarCarrito = document.getElementById("btn-vaciar") as HTMLButtonElement;
+const btnProcederPago = document.getElementById("btn-proceder-pago") as HTMLButtonElement;
+const btnLogout = document.getElementById("btn-logout") as HTMLButtonElement;
 
-// Calcula el importe total del carrito y actualiza el subtotal y el total visibles.
-const updateTotals = (): void => {
-  const total = calculateTotal();
+// Elementos del Modal de Checkout
+const modalCheckout = document.getElementById("modal-checkout") as HTMLElement;
+const btnCerrarModal = document.getElementById("btn-cerrar-modal") as HTMLButtonElement;
+const formCheckout = document.getElementById("form-checkout") as HTMLFormElement;
+const inputTelefono = document.getElementById("checkout-telefono") as HTMLInputElement;
+const inputDireccion = document.getElementById("checkout-direccion") as HTMLInputElement;
+const selectPago = document.getElementById("checkout-pago") as HTMLSelectElement;
+const inputNotas = document.getElementById("checkout-notas") as HTMLInputElement;
+const modalTotal = document.getElementById("modal-total") as HTMLSpanElement;
+const checkoutError = document.getElementById("checkout-error") as HTMLParagraphElement;
 
-  if (resumenSubtotal) {
-    resumenSubtotal.textContent = `$${total.toString()}`;
-  }
+btnLogout?.addEventListener("click", () => logout());
 
-  if (resumenTotal) {
-    resumenTotal.textContent = `$${total.toString()}`;
-  }
+// Punto 1: Calcula subtotal, envío y total del pedido
+const updateTotals = (): number => {
+  const subtotal = calculateTotal();
+  const envioActual = subtotal > 0 ? COSTO_ENVIO : 0;
+  const total = subtotal + envioActual;
+
+  resumenSubtotal.textContent = `$${subtotal}`;
+  resumenEnvio.textContent = `$${envioActual}`;
+  resumenTotal.textContent = `$${total}`;
+  modalTotal.textContent = `$${total}`;
+
+  return total;
 };
 
-// Obtiene los productos guardados, genera sus tarjetas y conecta sus controles de cantidad.
 const dibujarItems = (): void => {
   const items: ICartItem[] = getCartItems();
   listaItems.innerHTML = "";
 
   if (items.length === 0) {
-    listaItems.innerHTML = "<p>El carrito está vacío.</p>";
+    cartLayout.hidden = true;
+    carritoVacio.hidden = false;
     updateTotals();
     return;
   }
 
+  cartLayout.hidden = false;
+  carritoVacio.hidden = true;
+
   items.forEach((item) => {
-    const nuevoItem = document.createElement("article");
-    nuevoItem.classList.add("cart-card");
+    const card = document.createElement("article");
+    card.classList.add("cart-card");
 
-    nuevoItem.innerHTML = `
-        <div class="item-detalle">
-            <img src="${item.producto.imagen}" alt="${item.producto.nombre}" class="item-img">
-            <div class="item-info">
-                <h3>${item.producto.nombre}</h3>
-                <p class="item-cat">${item.producto.categorias[0]?.nombre || ""}</p>
-                <p class="item-subtotal">Subtotal: $${item.producto.precio * item.cantidad}</p>
-            </div>
+    card.innerHTML = `
+      <div class="item-detalle">
+        <img src="${item.producto.imagen}" alt="${item.producto.nombre}" class="item-img">
+        <div class="item-info">
+          <h3>${item.producto.nombre}</h3>
+          <p class="item-cat">Precio unitario: $${item.producto.precio}</p>
+          <p class="item-subtotal">Subtotal: $${item.producto.precio * item.cantidad}</p>
         </div>
-        <div class="item-acciones">
-            <div class="qty-control">
-                <button class="qty-btn btn-restar">-</button>
-                <span class="qty-valor">${item.cantidad}</span>
-                <button class="qty-btn btn-sumar">+</button>
-            </div>
-
-            ${item.cantidad >= item.producto.stock ? '<span class="stock-limite-aviso">Max. disponible</span>' : ""}
-
-            <button class="btn-eliminar-item">Eliminar</button>
+      </div>
+      <div class="item-acciones">
+        <div class="qty-control">
+          <button type="button" class="qty-btn btn-restar">-</button>
+          <span class="qty-valor">${item.cantidad}</span>
+          <button type="button" class="qty-btn btn-sumar">+</button>
         </div>
+        ${item.cantidad >= item.producto.stock ? '<span class="stock-limite-aviso">Max. disponible</span>' : ""}
+        <button type="button" class="btn-eliminar-item">Eliminar</button>
+      </div>
     `;
 
-    const btnRestar = nuevoItem.querySelector(
-      ".btn-restar",
-    ) as HTMLButtonElement;
-
-    btnRestar?.addEventListener("click", () => {
+    card.querySelector(".btn-restar")?.addEventListener("click", () => {
       subtractItemFromCart(item.producto);
       dibujarItems();
     });
 
-    const btnSumar = nuevoItem.querySelector(".btn-sumar") as HTMLButtonElement;
-
-    btnSumar?.addEventListener("click", () => {
+    card.querySelector(".btn-sumar")?.addEventListener("click", () => {
       sumItemToCart(item.producto);
       dibujarItems();
     });
 
-    const btnEliminar = nuevoItem.querySelector(
-      ".btn-eliminar-item",
-    ) as HTMLButtonElement;
-
-    btnEliminar?.addEventListener("click", () => {
+    card.querySelector(".btn-eliminar-item")?.addEventListener("click", () => {
       removeItemFromCart(item.producto);
       dibujarItems();
     });
 
-    listaItems.appendChild(nuevoItem);
+    listaItems.appendChild(card);
   });
 
   updateTotals();
 };
 
-btnVaciarCarrito.addEventListener("click", (): void => {
+btnVaciarCarrito.addEventListener("click", () => {
   clearCart();
   dibujarItems();
+});
+
+btnProcederPago.addEventListener("click", () => {
+  if (currentUser?.celular) {
+    inputTelefono.value = currentUser.celular;
+  }
+  checkoutError.hidden = true;
+  modalCheckout.hidden = false;
+});
+
+btnCerrarModal.addEventListener("click", () => {
+  modalCheckout.hidden = true;
+});
+
+// Punto 2: Transformar ítems del carrito en detalles y confirmar el pedido
+formCheckout.addEventListener("submit", (e: SubmitEvent) => {
+  e.preventDefault();
+  checkoutError.hidden = true;
+
+  if (!currentUser) return;
+
+  const telefono = inputTelefono.value.trim();
+  const formaPago = selectPago.value as FormaPago;
+
+  if (!telefono || !formaPago) {
+    checkoutError.textContent = "Completá el teléfono y seleccioná una forma de pago.";
+    checkoutError.hidden = false;
+    return;
+  }
+
+  const items = getCartItems();
+  const totalPedido = updateTotals();
+
+  const detalles: IOrderDetail[] = items.map((item) => ({
+    idProducto: item.producto.id,
+    cantidad: item.cantidad,
+    subtotal: item.producto.precio * item.cantidad,
+  }));
+
+  const nuevoPedido: IOrder = {
+    id: Date.now(),
+    fecha: new Date().toISOString(),
+    estado: "PENDIENTE",
+    total: totalPedido,
+    formaPago,
+    idUsuario: currentUser.id,
+    detalles,
+    telefono,
+    direccion: inputDireccion.value.trim() || undefined,
+    notas: inputNotas.value.trim() || undefined,
+  };
+
+  saveLocalOrder(nuevoPedido);
+  clearCart();
+
+  alert("¡Pedido confirmado con éxito!");
+  navigate(ROUTES.clientOrders);
 });
 
 dibujarItems();

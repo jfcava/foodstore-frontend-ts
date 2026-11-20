@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="stylesheet" href="../../../style.css" />
+    <title>Food Store - Mis Pedidos</title>
+  </head>
+
+  <body>
+    <header class="store-header">
+      <h1>🍕 Food Store</h1>
+      <nav>
+        <a href="../../store/home/home.html">Inicio</a>
+        <a href="./orders.html">Mis Pedidos</a>
+        <a href="../../store/cart/cart.html">Carrito</a>
+        <button type="button" id="btn-logout" class="btn-logout">Cerrar Sesión</button>
+      </nav>
+    </header>
+    <hr />
+
+    <main class="orders-main">
+      <h2 class="cart-title">Mis Pedidos</h2>
+
+      <!-- Estado vacío (FHU-06) -->
+      <section id="pedidos-vacio" class="empty-state" hidden>
+        <p>Todavía no realizaste ningún pedido.</p>
+        <a href="../../store/home/home.html" class="btn-primary" style="display:inline-block; width:auto; text-decoration:none; margin-top:12px;">
+          Explorar catálogo
+        </a>
+      </section>
+
+      <!-- Lista de tarjetas de pedidos -->
+      <section id="contenedor-pedidos" class="orders-list"></section>
+    </main>
+
+    <!-- Modal de detalle del pedido -->
+    <div id="modal-detalle-pedido" class="modal-overlay" hidden>
+      <div class="modal-card">
+        <div class="modal-header">
+          <h3 id="modal-pedido-titulo">Detalle del Pedido</h3>
+          <button type="button" id="btn-cerrar-modal" class="btn-close-modal">&times;</button>
+        </div>
+
+        <div id="modal-pedido-cuerpo" class="modal-order-body"></div>
+      </div>
+    </div>
+
+    <script type="module" src="./orders.ts"></script>
+  </body>
+</html>

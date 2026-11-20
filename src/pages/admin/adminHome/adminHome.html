@@ -1,14 +1,74 @@
-<!DOCTYPE html>
-<html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Document</title>
-</head>
-<body>
-    <h1>Panel Admin (en construcción)</h1>
-    <button type="button" id="btn-logout" class="btn-logout">Cerrar Sesión</button>
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="stylesheet" href="../../../style.css" />
+    <title>Food Store - Panel de Administración</title>
+  </head>
+  <body>
+    <header class="store-header">
+      <h1>🍕 Food Store</h1>
+      <nav>
+        <a href="../../store/home/home.html">Tienda</a>
+        <a href="./adminHome.html">Panel Admin</a>
+        <span id="admin-name" class="user-badge"></span>
+        <button type="button" id="btn-logout" class="btn-logout">Cerrar Sesión</button>
+      </nav>
+    </header>
+    <hr />
+
+    <div class="admin-layout">
+      <aside class="admin-sidebar">
+        <h3>Administración</h3>
+        <a href="./adminHome.html" class="active-link">📊 Dashboard</a>
+        <a href="../categories/categories.html">📁 Categorías</a>
+        <a href="../products/products.html">🍔 Productos</a>
+        <a href="../orders/orders.html">📦 Pedidos</a>
+        <hr />
+        <a href="../../store/home/home.html">🛒 Ver Tienda</a>
+      </aside>
+
+      <main class="admin-content">
+        <h2>Panel de Administración</h2>
+
+        <!-- 4 tarjetas principales (FHU-07) -->
+        <section class="stats-grid">
+          <article class="stat-card bg-purple">
+            <h3>Categorías</h3>
+            <span id="stat-categorias" class="stat-number">0</span>
+            <a href="../categories/categories.html">Gestionar</a>
+          </article>
+
+          <article class="stat-card bg-pink">
+            <h3>Productos</h3>
+            <span id="stat-productos" class="stat-number">0</span>
+            <a href="../products/products.html">Gestionar</a>
+          </article>
+
+          <article class="stat-card bg-blue">
+            <h3>Pedidos</h3>
+            <span id="stat-pedidos" class="stat-number">0</span>
+            <a href="../orders/orders.html">Gestionar</a>
+          </article>
+
+          <article class="stat-card bg-green">
+            <h3>Disponibles</h3>
+            <span id="stat-disponibles" class="stat-number">0</span>
+            <small>Productos activos</small>
+          </article>
+        </section>
+
+        <!-- Panel de resumen detallado (F5.4 / FHU-07) -->
+        <section class="summary-box">
+          <h3>📈 Resumen Rápido del Sistema</h3>
+          <div id="resumen-detallado" class="summary-grid">
+            <p>Cargando estadísticas...</p>
+          </div>
+        </section>
+      </main>
+    </div>
 
     <script type="module" src="./adminHome.ts"></script>
-</body>
+  </body>
 </html>

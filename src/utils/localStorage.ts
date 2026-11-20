@@ -1,6 +1,8 @@
+import type { IOrder } from "../types/IOrder";
 import type { ICartItem } from "../types/ICartItem";
 import type { IUser } from "../types/IUser";
 
+const ORDERS_KEY = "localOrders";
 const CART_KEY = "cart";
 const USER_KEY = "userData";
 
@@ -42,4 +44,22 @@ export const getCurrentUser = (): IUser | null => {
 
 export const removeUser = (): void => {
   localStorage.removeItem(USER_KEY);
+};
+
+// --- PEDIDOS GENERADOS EN EL NAVEGADOR ---
+export const getLocalOrders = (): IOrder[] => {
+  const orders = localStorage.getItem(ORDERS_KEY);
+  if (!orders) return [];
+
+  try {
+    return JSON.parse(orders) as IOrder[];
+  } catch {
+    return [];
+  }
+};
+
+export const saveLocalOrder = (order: IOrder): void => {
+  const orders = getLocalOrders();
+  orders.push(order);
+  localStorage.setItem(ORDERS_KEY, JSON.stringify(orders));
 };

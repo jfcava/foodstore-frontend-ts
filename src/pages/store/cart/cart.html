@@ -1,20 +1,20 @@
 <!doctype html>
-<html lang="en">
+<html lang="es">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <link rel="stylesheet" href="../../../style.css" />
-    <title>Food Store - Carrito</title>
+    <title>Food Store - Mi Carrito</title>
   </head>
   <body>
-    <header>
+    <header class="store-header">
       <h1>🍕 Food Store</h1>
 
       <nav>
         <a href="../home/home.html">Inicio</a>
-        <!-- <a href="#">Mis Pedidos</a> -->
-        <a href="../cart/cart.html">Carrito</a>
-        <!-- <a href="#">Panel Admin</a> -->
+        <a href="../../client/orders/orders.html">Mis Pedidos</a>
+        <a href="./cart.html">Carrito</a>
+        <button type="button" id="btn-logout" class="btn-logout">Cerrar Sesión</button>
       </nav>
     </header>
     <hr />
@@ -22,15 +22,29 @@
     <main class="cart-main">
       <h2 class="cart-title">Mi Carrito</h2>
 
-      <div class="cart-layout">
+      <!-- Estado vacío (visible cuando no hay ítems) -->
+      <section id="carrito-vacio" class="empty-state" hidden>
+        <p>Tu carrito está vacío.</p>
+        <a href="../home/home.html" class="btn-primary" style="display:inline-block; width:auto; text-decoration:none; margin-top:12px;">
+          Ir a la tienda
+        </a>
+      </section>
+
+      <!-- Layout con productos -->
+      <div id="cart-layout" class="cart-layout">
         <section id="contenedor-items" class="cart-items"></section>
 
         <aside class="cart-resumen">
-          <h3>Resumen</h3>
+          <h3>Resumen del Pedido</h3>
 
           <div class="resumen-fila">
             <span>Subtotal</span>
             <span id="resumen-subtotal">$0</span>
+          </div>
+
+          <div class="resumen-fila">
+            <span>Envío</span>
+            <span id="resumen-envio">$0</span>
           </div>
 
           <div class="resumen-fila total-fila">
@@ -38,21 +52,62 @@
             <span id="resumen-total">$0</span>
           </div>
 
-          <button class="btn-checkout" disabled>Finalizar compra</button>
-          <p class="checkout-aviso">
-            ⚠️ El checkout no está disponible en esta versión.
-          </p>
+          <button type="button" id="btn-proceder-pago" class="btn-primary">
+            Proceder al Pago
+          </button>
 
-          <button id="btn-vaciar" class="btn-vaciar">Vaciar carrito</button>
+          <button type="button" id="btn-vaciar" class="btn-vaciar">
+            Vaciar Carrito
+          </button>
         </aside>
       </div>
     </main>
-    <hr />
 
-    <footer>
-      <p>&copy; 2024 Food Store. Todos los derechos reservados.</p>
-      <p>Contacto: <a href="#">info@foodstore.com</a></p>
-    </footer>
+    <!-- Modal de Checkout -->
+    <div id="modal-checkout" class="modal-overlay" hidden>
+      <div class="modal-card">
+        <div class="modal-header">
+          <h3>Completar Pedido</h3>
+          <button type="button" id="btn-cerrar-modal" class="btn-close-modal">&times;</button>
+        </div>
+
+        <form id="form-checkout" class="auth-form" novalidate>
+          <div class="form-group">
+            <label for="checkout-telefono">Teléfono *</label>
+            <input type="tel" id="checkout-telefono" placeholder="Ej: 2235123456" required />
+          </div>
+
+          <div class="form-group">
+            <label for="checkout-direccion">Dirección de entrega (opcional)</label>
+            <input type="text" id="checkout-direccion" placeholder="Calle, número, piso/depto" />
+          </div>
+
+          <div class="form-group">
+            <label for="checkout-pago">Método de Pago *</label>
+            <select id="checkout-pago" required>
+              <option value="">Seleccione un método...</option>
+              <option value="EFECTIVO">Efectivo</option>
+              <option value="TARJETA">Tarjeta</option>
+              <option value="TRANSFERENCIA">Transferencia</option>
+            </select>
+          </div>
+
+          <div class="form-group">
+            <label for="checkout-notas">Notas adicionales (opcional)</label>
+            <input type="text" id="checkout-notas" placeholder="Timbre, referencias, etc." />
+          </div>
+
+          <div class="resumen-fila total-fila">
+            <span>Total a pagar:</span>
+            <span id="modal-total">$0</span>
+          </div>
+
+          <p id="checkout-error" class="error-msg" hidden></p>
+
+          <button type="submit" class="btn-confirmar-pedido">Confirmar Pedido</button>
+        </form>
+      </div>
+    </div>
 
     <script type="module" src="./cart.ts"></script>
   </body>
