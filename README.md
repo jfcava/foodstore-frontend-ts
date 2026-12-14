@@ -1,112 +1,56 @@
-# Food Store
+# Food Store — Frontend SPA (TypeScript + Vite)
 
-## Descripción general
+Aplicación web de comercio electrónico gastronómico desarrollada con **TypeScript** y **Vite** bajo una arquitectura modular multipágina, con flujo completo para clientes y panel de administración.
 
-Food Store es una aplicación web de comercio electrónico desarrollada como proyecto de práctica con Vite y TypeScript. La plataforma permite a los usuarios navegar por un catálogo de productos, filtrar por categoría, buscar artículos específicos y gestionar un carrito de compras de forma dinámica.
+> **Backend Complementario (Java 21 + JPA/Hibernate):** [jfcava/foodstore-backend-java](https://github.com/jfcava/foodstore-backend-java)
 
-El proyecto fue implementado utilizando HTML, CSS y JavaScript/TypeScript con una estructura modular para separar la lógica de datos, la visualización y la persistencia del carrito.
+---
 
-## Objetivo del proyecto
+## Funcionalidades Principales
 
-El objetivo principal de esta aplicación es demostrar el manejo de:
+* **Tienda y Catálogo (`src/pages/store/`):** Navegación de productos, filtrado por categorías, búsqueda dinámica, vista de detalle (`productDetail`) y carrito persistente en `localStorage` con cálculo de subtotales y envío.
+* **Autenticación y Rutas Protegidas (`src/pages/auth/`, `src/utils/auth.ts`):** Registro, inicio de sesión y control de acceso por rol (`cliente` / `admin`).
+* **Historial de Pedidos (`src/pages/client/orders/`):** Consulta de órdenes realizadas por el usuario autenticado.
+* **Panel de Administración (`src/pages/admin/`):** Gestión integral de categorías, productos y seguimiento de estados de pedidos.
 
-- renderizado de productos desde datos estáticos,
-- filtrado por categorías,
-- búsqueda por nombre,
-- manipulación del carrito de compras,
-- cálculo del subtotal y total acumulado,
-- persistencia de la información en localStorage.
+---
 
-## Funcionalidades
+## Estructura del Proyecto
 
-- Visualización del catálogo de productos.
-- Filtro por categorías.
-- Búsqueda de productos por texto.
-- Agregado de productos al carrito.
-- Incremento y decremento de cantidades.
-- Eliminación de productos individuales.
-- Vaciamiento completo del carrito.
-- Cálculo automático del total.
-- Persistencia del carrito en el navegador.
-
-## Tecnologías empleadas
-
-- Vite
-- TypeScript
-- HTML5
-- CSS3
-- JavaScript / DOM
-- localStorage
-
-## Requisitos previos
-
-Para ejecutar este proyecto correctamente, es necesario contar con:
-
-- Node.js instalado
-- npm o pnpm instalado
-
-## Instalación
-
-1. Clonar el repositorio en el equipo local.
-2. Ubicarse en la raíz del proyecto.
-3. Ejecutar la siguiente instrucción:
-
-```bash
-npm install
+```text
+├── public/
+│   ├── data/                   # Datasets JSON iniciales (categorias, productos, usuarios, pedidos)
+│   └── images/                 # Recursos gráficos del catálogo
+└── src/
+    ├── config/constants.ts     # Constantes globales de negocio
+    ├── pages/
+    │   ├── admin/              # Vistas y controladores del panel administrador
+    │   ├── auth/               # Login y registro
+    │   ├── client/             # Mis pedidos
+    │   └── store/              # Home, detalle de producto y carrito
+    ├── services/api.service.ts # Capa tipada de acceso a datos (fetchData<T>)
+    ├── types/                  # Interfaces (IProduct, ICategory, IOrder, IUser) y enums
+    └── utils/                  # Gestión de sesión, carrito, localStorage y navegación
 ```
 
-O bien, si se utiliza pnpm:
+---
 
-```bash
-pnpm install
-```
+## Ejecución Local
 
-## Ejecución en entorno de desarrollo
+1. **Clonar el repositorio e instalar dependencias:**
+   ```bash
+   git clone [https://github.com/jfcava/foodstore-frontend-ts.git](https://github.com/jfcava/foodstore-frontend-ts.git)
+   cd foodstore-frontend-ts
+   pnpm install   # o npm install
+   ```
+2. **Levantar servidor de desarrollo:**
+   ```bash
+   pnpm dev       # o npm run dev
+   ```
+3. **Abrir en el navegador:** `http://localhost:5173`
 
-Para iniciar la aplicación en modo desarrollo, ejecutar:
+---
 
-```bash
-npm run dev
-```
+## Autor
 
-O con pnpm:
-
-```bash
-pnpm dev
-```
-
-Luego, abrir la URL que indique Vite en la terminal, normalmente:
-
-```bash
-http://localhost:5173
-```
-
-## Compilación para producción
-
-Para generar la versión lista para despliegue, ejecutar:
-
-```bash
-npm run build
-```
-
-O con pnpm:
-
-```bash
-pnpm build
-```
-
-La salida de la compilación se genera en la carpeta `dist`.
-
-## Estructura del proyecto
-
-- [index.html](index.html): punto de entrada principal que redirige a la vista de inicio.
-- [src/pages/client/home/home.html](src/pages/client/home/home.html): vista del catálogo de productos.
-- [src/pages/client/cart/cart.html](src/pages/client/cart/cart.html): vista del carrito de compras.
-- [src/data/data.ts](src/data/data.ts): archivo que contiene los datos de productos y categorías.
-- [src/utils/cart.ts](src/utils/cart.ts): lógica del carrito de compras.
-- [src/utils/localStorage.ts](src/utils/localStorage.ts): manejo del almacenamiento persistente en localStorage.
-- [package.json](package.json): configuración del proyecto y scripts disponibles.
-
-## Consideraciones
-
-Este proyecto corresponde a una demostración académica y utiliza localStorage como mecanismo de almacenamiento del carrito en el navegador. Su finalidad es educativa y práctica, y no reemplaza una solución de e-commerce con backend y persistencia real en servidor.
+**Juan Franco Cavallieri** — [LinkedIn](https://www.linkedin.com/in/juan-franco-cavallieri/) · [GitHub](https://github.com/jfcava)
